@@ -2,12 +2,17 @@
   const SECTIONS = ['sec-1', 'sec-2', 'sec-3', 'sec-4', 'sec-5', 'sec-6', 'sec-7'];
   const STORAGE_PREFIX = 'busan_lib_2026_recipe_v2_';
   const STEP_SECONDS = 600;
+  const PDF_FILE_NAME = '2026_sichaek.pdf';
+  const PDF_TOTAL_PAGES = 128;
 
   const FALLBACK_DATA = {
     keywords: {
       책똑똑: {
         cat: '독서·문해력 핵심 사업',
         title: '일상 속 「책똑똑」 활동 & 책똑똑 문해력',
+        pdfPage: 15,
+        pdfContextPages: [14, 15, 16],
+        pdfNote: '2026 달라지는 부산교육(초등학생 수준별 책똑똑 문해력) 및 독서·인문교육 연계',
         def: '(두드리기)-(열기)-(나누기) 기반의 자기주도적 독서 활동입니다.',
         role: '발문·토론형 도서관 프로그램 및 교과 연계 독서수업에 활용합니다.',
         tip: '“‘책똑똑’의 두드리기-열기-나누기 흐름을 도서관 큐레이션과 독서토론에 녹여내겠습니다.”'
@@ -96,7 +101,7 @@
     if (e.target.closest('a')) closeDrawer();
   });
 
-  // 3. Keyword Modal
+  // 3. Keyword Modal + 2026_sichaek.pdf Page Navigation & External Window
   const kwModalBackdrop = document.getElementById('kwModalBackdrop');
   const kwModalCat = document.getElementById('kwModalCat');
   const kwModalTitle = document.getElementById('kwModalTitle');
@@ -104,7 +109,49 @@
   const kwModalRole = document.getElementById('kwModalRole');
   const kwModalTip = document.getElementById('kwModalTip');
   const kwModalClose = document.getElementById('kwModalClose');
+
+  const kwPdfMeta = document.getElementById('kwPdfMeta');
+  const kwPdfNote = document.getElementById('kwPdfNote');
+  const kwPdfFrame = document.getElementById('kwPdfFrame');
+  const kwPdfPrevBtn = document.getElementById('kwPdfPrevBtn');
+  const kwPdfHomeBtn = document.getElementById('kwPdfHomeBtn');
+  const kwPdfNextBtn = document.getElementById('kwPdfNextBtn');
+  const kwPdfExternalBtn = document.getElementById('kwPdfExternalBtn');
+
   let lastFocusedEl = null;
+  let activePdfBasePage = 1;
+  let activePdfCurrentPage = 1;
+  let activePdfContextRange = [1, 1, 2];
+
+  function clampPdfPage(page) {
+    return Math.min(PDF_TOTAL_PAGES, Math.max(1, Number(page) || 1));
+  }
+
+  function buildPdfPageUrl(page) {
+    const safePage = clampPdfPage(page);
+    return `${PDF_FILE_NAME}#page=${safePage}&view=FitH`;
+  }
+
+  function renderPdfPageState() {
+    const safePage = clampPdfPage(activePdfCurrentPage);
+    activePdfCurrentPage = safePage;
+
+    const minCtx = clampPdfPage(Math.min(...activePdfContextRange));
+    const maxCtx = clampPdfPage(Math.max(...activePdfContextRange));
+    const offsetLabel =
+      safePage === activePdfBasePage
+        ? '기준 쪽'
+        : safePage < activePdfBasePage
+          ? `기준 대비 -${activePdfBasePage - safePage}쪽 (이전 맥락)`
+          : `기준 대비 +${safePage - activePdfBasePage}쪽 (다음 맥락)`;
+
+    kwPdfMeta.textContent = `현재 ${safePage}쪽 / 전체 ${PDF_TOTAL_PAGES}쪽 · 기준 ${activePdfBasePage}쪽 (${offsetLabel}) · 전후 맥락 ${minCtx}~${maxCtx}쪽`;
+    kwPdfFrame.src = buildPdfPageUrl(safePage);
+    kwPdfExternalBtn.href = `${PDF_FILE_NAME}#page=${safePage}`;
+
+    kwPdfPrevBtn.disabled = safePage <= 1;
+    kwPdfNextBtn.disabled = safePage >= PDF_TOTAL_PAGES;
+  }
 
   function openKeywordModal(key, triggerEl) {
     const entry = KEYWORDS[key];
@@ -115,17 +162,56 @@
     kwModalDef.textContent = entry.def;
     kwModalRole.textContent = entry.role;
     kwModalTip.textContent = entry.tip;
+
+    const basePage = clampPdfPage(entry.pdfPage || 1);
+    const contextPages =
+      Array.isArray(entry.pdfContextPages) && entry.pdfContextPages.length > 0
+        ? entry.pdfContextPages.map(clampPdfPage)
+        : [clampPdfPage(basePage - 1), basePage, clampPdfPage(basePage + 1)];
+
+    activePdfBasePage = basePage;
+    activePdfCurrentPage = basePage;
+    activePdfContextRange = contextPages;
+    kwPdfNote.textContent = entry.pdfNote || '2026_sichaek.pdf 원문 기준 페이지로 이동합니다.';
+    renderPdfPageState();
+
     kwModalBackdrop.classList.add('open');
     kwModalClose.focus();
   }
 
   function closeKeywordModal() {
     kwModalBackdrop.classList.remove('open');
+    kwPdfFrame.src = 'about:blank';
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
       lastFocusedEl = null;
     }
   }
+
+  kwPdfPrevBtn.addEventListener('click', () => {
+    activePdfCurrentPage = clampPdfPage(activePdfCurrentPage - 1);
+    renderPdfPageState();
+  });
+
+  kwPdfHomeBtn.addEventListener('click', () => {
+    activePdfCurrentPage = clampPdfPage(activePdfBasePage);
+    renderPdfPageState();
+  });
+
+  kwPdfNextBtn.addEventListener('click', () => {
+    activePdfCurrentPage = clampPdfPage(activePdfCurrentPage + 1);
+    renderPdfPageState();
+  });
+
+  kwPdfExternalBtn.addEventListener('click', (e) => {
+    const targetUrl = `${PDF_FILE_NAME}#page=${clampPdfPage(activePdfCurrentPage)}`;
+    kwPdfExternalBtn.href = targetUrl;
+    const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    if (win) {
+      e.preventDefault();
+      win.focus();
+    }
+  });
 
   document.addEventListener('click', (e) => {
     const kwBtn = e.target.closest('.kw-btn');
@@ -733,6 +819,7 @@
 
   document.addEventListener('click', (e) => {
     if (!document.body.classList.contains('study-mode')) return;
+    if (e.target.closest('.kw-btn')) return;
     const cloze = e.target.closest('.cloze');
     if (cloze) {
       cloze.classList.toggle('revealed');
