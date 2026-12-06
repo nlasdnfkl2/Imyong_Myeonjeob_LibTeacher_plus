@@ -15,13 +15,13 @@
         <button class="menu-btn" id="openDrawerBtn" aria-label="목차 열기">☰</button>
         <div>
           <span class="brand-title">2027 부산 사서교사 2차 면접 시책 정리</span>
-          <span class="brand-sub">부산광역시교육청 「2026 주요업무계획」 + 2026 하반기 공약·독서정책 연계</span>
+          <span class="brand-sub">부산교육청 「2026 주요업무계획」 + 하반기 공약·독서정책 + 면접 레시피 워크북 반영</span>
         </div>
       </div>
 
       <div class="toolbar-controls">
         <div class="search-box">
-          <input type="search" id="searchInput" placeholder="키워드 검색 (예: 책똑똑, B30, 10차시, 사서)" aria-label="키워드 검색" />
+          <input type="search" id="searchInput" placeholder="키워드 검색 (예: 책똑똑, SNS, 스마트폰, 상담)" aria-label="키워드 검색" />
           <button class="search-clear" id="searchClearBtn" aria-label="검색 초기화">✕</button>
         </div>
         <button class="btn" id="studyModeBtn" title="핵심 수치와 용어를 가리고 클릭해 확인합니다">🧠 암기 모드</button>
@@ -35,7 +35,7 @@
     <!-- Mobile Quick Section Pills -->
     <nav class="mobile-pills" aria-label="빠른 섹션 이동">
       <a href="#simBox" class="pill-link sim">🎭 면접 시뮬레이션</a>
-      <a href="#randomQuestionBox" class="pill-link highlight">🎲 랜덤 질문</a>
+      <a href="#randomQuestionBox" class="pill-link highlight">🎲 랜덤 질문 (워크북 포함)</a>
       <a href="#sec-1" class="pill-link">1. 방향·변화</a>
       <a href="#sec-2" class="pill-link">2. 달라지는 부산교육</a>
       <a href="#sec-3" class="pill-link">3. 사서교사 직결</a>
@@ -67,11 +67,11 @@
         <button class="kw-close" id="kwModalClose" aria-label="설명 닫기">✕</button>
       </div>
       <div class="kw-section">
-        <strong>📌 정책 · 제도 핵심 정의</strong>
+        <strong>📌 정책 · 제도 · 지도 원리 핵심 정의</strong>
         <p id="kwModalDef"></p>
       </div>
       <div class="kw-section">
-        <strong>📚 사서교사 직무 실행 포인트</strong>
+        <strong>📚 사서교사 직무 · 도서관 · 학급 실행 포인트</strong>
         <p id="kwModalRole"></p>
       </div>
       <div class="kw-section tip">
@@ -133,12 +133,12 @@
         <div class="hero-badges">
           <span class="hero-badge">부산광역시교육청 2026 주요업무계획</span>
           <span class="hero-badge">2027 중등 사서교사 2차 심층면접</span>
-          <span class="hero-badge">공립 사서 6명 선발</span>
+          <span class="hero-badge">면접 레시피 워크북 23문항 전량 반영</span>
           <span class="hero-badge">대기실 → 구상실 10분 → 평가실 10분</span>
         </div>
         <h1>2027학년도 부산 사서교사 2차 면접 시책 완벽 정리</h1>
         <p>
-          「2026 주요업무계획」(2025.12.31. 확정)을 토대로 AI 수업·평가 혁신, 문해력·독서·인문교육, 사회정서 돌봄(프로젝트 B30), 교권·업무경감(PenGPT·성고충심의위 이관), 학생맞춤통합지원을 총망라하고, 2026년 하반기 교육청 공약실천계획과 교육부 「학교 독서교육 활성화 방안」까지 연계해 정리했습니다.
+          「2026 주요업무계획」(2025.12.31. 확정)과 2026 하반기 공약·독서정책을 기반으로 하되, 《임용 면접 레시피 워크북》의 교직관·경험·생각·학생특성·학급·갈등·상담·교권·수업평가·안전인권 문항(23개)과 지도 프레임워크를 부산교육 및 사서교사 직무 맥락으로 통합했습니다.
         </p>
         <div class="hero-stats">
           <div class="hero-stat">
@@ -154,8 +154,8 @@
             <span class="hero-stat-val">1차 발표 12.29 · 2차 27.1.20~21</span>
           </div>
           <div class="hero-stat">
-            <span class="hero-stat-label">사서교사 2차 특징</span>
-            <span class="hero-stat-val">시책 + 도서관·독서 실행력 연계</span>
+            <span class="hero-stat-label">수록 면접 문항 은행</span>
+            <span class="hero-stat-val"><span class="cloze">부산 시책 + 워크북 23문항</span></span>
           </div>
         </div>
       </section>
@@ -193,7 +193,7 @@
           <div class="grid-2" style="margin-bottom:12px;">
             <div class="sub-card">
               <h4>① 면접 테마 및 문항 선택</h4>
-              <p style="font-size:0.86rem; margin-bottom:8px;">문항을 뽑거나 아래 랜덤 질문 은행과 맞춘 뒤 구상실로 입장하세요.</p>
+              <p style="font-size:0.86rem; margin-bottom:8px;">문항을 뽑거나 아래 랜덤 질문 은행(부산 시책 + 워크북 문항)과 맞춘 뒤 구상실로 입장하세요.</p>
               <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
                 <button type="button" class="btn" id="simPickRandomBtn">🎲 새 문항 뽑기</button>
                 <button type="button" class="btn" id="simSyncFromRandomBtn">📌 아래 랜덤 질문 가져오기</button>
@@ -210,9 +210,9 @@
             <div class="sub-card">
               <h4>② 대기실 체크리스트 &amp; 면접관 시선 모드</h4>
               <ul style="margin-bottom:10px;">
-                <li><strong>구상실 10분:</strong> 두괄식 결론 → 사서교사 3층위(수업·공간·복지/연계) → 법적·윤리적 책무성 메모</li>
+                <li><strong>구상실 10분:</strong> 두괄식 결론 → 사서교사 3층위(수업·공간·복지/연계) 또는 경험·입장 근거 → 법적·윤리적 책무성 메모</li>
                 <li><strong>평가실 10분:</strong> 면접관 3인의 시선 흐름에 맞춰 아이컨택·호흡·발화 속도 유지</li>
-                <li><strong>유의사항:</strong> 2026년 현행 시책명(책똑똑, BeAT, PenGPT, 교육활동보호센터, 성고충심의위 이관) 사용</li>
+                <li><strong>유의사항:</strong> 2026년 부산 현행 시책명(책똑똑, BeAT, PenGPT, 교육활동보호센터, 성고충심의위 이관) 사용</li>
               </ul>
               <label for="simGazeModeSelect" style="display:block; font-size:0.8rem; font-weight:900; margin-bottom:4px;">평가실 면접관 시선 성향:</label>
               <select id="simGazeModeSelect" style="width:100%; padding:8px 10px; border:2.5px solid var(--ink); border-radius:8px; background:var(--surface); color:var(--text); font-weight:800;">
@@ -232,7 +232,7 @@
           <div class="timer-bar">
             <div>
               <strong style="font-size:0.92rem; display:block;">✏️ 구상실 타이머 (10분)</strong>
-              <span style="font-size:0.78rem; font-weight:700; opacity:0.85;">핵심 시책 키워드와 3단계 답변 구조를 빠르게 정리하세요.</span>
+              <span style="font-size:0.78rem; font-weight:700; opacity:0.85;">핵심 키워드와 3단계 답변 구조를 빠르게 정리하세요.</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <span class="timer-readout" id="prepTimerDisplay">10:00</span>
@@ -252,7 +252,7 @@
           </div>
 
           <label for="simMemoTextarea" style="display:block; font-size:0.84rem; font-weight:900; margin-bottom:6px;">📝 구상 메모지 (평가실 입장 시에도 옆에서 참고할 수 있습니다)</label>
-          <textarea id="simMemoTextarea" class="memo-area" placeholder="1. 두괄식 비전·역점과제 연결:&#10;2. 사서교사 3층위 실행(수업 / 공간·문화 / 복지·연계):&#10;3. 법·윤리·행정 마무리(도서관운영위, 저작권/개인정보, PenGPT):"></textarea>
+          <textarea id="simMemoTextarea" class="memo-area" placeholder="1. 두괄식 비전·입장 선언:&#10;2. 사서교사 3층위 실행 / 경험·학생 지도 사례:&#10;3. 법·윤리·책무성 마무리:"></textarea>
 
           <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:12px;">
             <button type="button" class="btn" id="backToWaitingBtn">← 대기실로</button>
@@ -290,14 +290,14 @@
             <div class="interviewer-grid">
               <div class="interviewer-card" id="ivCardLeft" data-iv="left">
                 <div class="interviewer-role">
-                  <span>면접관 A (좌측 · 정책/교육과정)</span>
+                  <span>면접관 A (좌측 · 정책/교육관)</span>
                   <span class="gaze-badge" id="ivBadgeLeft">경청·메모</span>
                 </div>
                 <div class="eyes-row">
                   <div class="eye-socket" id="eyeL1"><div class="pupil" id="pupilL1"></div></div>
                   <div class="eye-socket" id="eyeL2"><div class="pupil" id="pupilL2"></div></div>
                 </div>
-                <p class="gaze-cue-text" id="ivCueLeft">답변의 정책적 맥락과 비전 연결을 주시합니다.</p>
+                <p class="gaze-cue-text" id="ivCueLeft">답변의 교육철학·정책적 맥락과 비전 연결을 주시합니다.</p>
               </div>
 
               <div class="interviewer-card is-looking" id="ivCardCenter" data-iv="center">
@@ -309,7 +309,7 @@
                   <div class="eye-socket" id="eyeC1"><div class="pupil" id="pupilC1"></div></div>
                   <div class="eye-socket" id="eyeC2"><div class="pupil" id="pupilC2"></div></div>
                 </div>
-                <p class="gaze-cue-text" id="ivCueCenter">학교도서관·교과 협력의 구체적 실행력을 살핍니다.</p>
+                <p class="gaze-cue-text" id="ivCueCenter">학교도서관·교과 협력 및 학생 지도 실행력을 살핍니다.</p>
               </div>
 
               <div class="interviewer-card" id="ivCardRight" data-iv="right">
@@ -321,7 +321,7 @@
                   <div class="eye-socket" id="eyeR1"><div class="pupil" id="pupilR1"></div></div>
                   <div class="eye-socket" id="eyeR2"><div class="pupil" id="pupilR2"></div></div>
                 </div>
-                <p class="gaze-cue-text" id="ivCueRight">법령·윤리·학생 포용 및 공직 태도를 확인합니다.</p>
+                <p class="gaze-cue-text" id="ivCueRight">법령·윤리·관계 소통 및 공직 태도를 확인합니다.</p>
               </div>
             </div>
 
@@ -351,7 +351,7 @@
       <section class="rq-box" id="randomQuestionBox" aria-label="테마별 랜덤 면접 질문 생성기">
         <div class="rq-top">
           <div class="rq-title-wrap">
-            <span class="rq-badge">문항 은행</span>
+            <span class="rq-badge">문항 은행 · 부산 시책 + 워크북 23문항</span>
             <h2 class="rq-title">🎲 테마별 랜덤 면접 질문</h2>
           </div>
           <span class="rq-meta" id="rqCounterText">새로고침할 때마다 이전과 다른 질문이 출제됩니다</span>
@@ -359,10 +359,11 @@
 
         <div class="rq-themes" id="rqThemeBar">
           <button class="theme-btn active" data-theme-filter="all">전체 테마</button>
+          <button class="theme-btn" data-theme-filter="vision">교육관·교사상·경험</button>
           <button class="theme-btn" data-theme-filter="reading">독서·문해력·도서관</button>
-          <button class="theme-btn" data-theme-filter="ai">AI·디지털 리터러시·저작권</button>
-          <button class="theme-btn" data-theme-filter="care">마음건강·맞춤교육·복지</button>
-          <button class="theme-btn" data-theme-filter="law">교권·안전·법정운영·행정</button>
+          <button class="theme-btn" data-theme-filter="ai">AI·디지털 리터러시·수업평가</button>
+          <button class="theme-btn" data-theme-filter="care">학생특성·상담·학급·복지</button>
+          <button class="theme-btn" data-theme-filter="law">갈등·교권·안전·행정</button>
         </div>
 
         <div class="rq-card">
@@ -383,7 +384,7 @@
       <!-- SECTION 1 -->
       <section class="doc-section" id="sec-1">
         <div class="section-head">
-          <h2><span class="sec-num">1</span> 부산교육 전체 방향성과 2026~2027 핵심 변화</h2>
+          <h2><span class="sec-num">1</span> 부산교육 전체 방향성과 최신 변화 (3섹터·로켓 구조 연계)</h2>
           <button class="check-btn" data-check="sec-1">☐ 학습 완료</button>
         </div>
 
@@ -459,13 +460,23 @@
             본청 <strong>3국·2담당관·1연구소·16과</strong>, 직속기관 <strong>21기관(<span class="cloze">11개 도서관 포함</span>)</strong>, 교육지원청 <strong>5청</strong> /
             학교 <span class="cloze">988교</span>(국립 5·공립 638·사립 345; 유 346·초 303·중 171·고 142·특수 15·각종 10·고등기술 1, 학력인정 평생교육시설 중3·고6 별도), 15,574학급, 학생 321,709명, 교원 25,579명 /
             2026 본예산 <strong><span class="cloze">5조 5,317억 원</span></strong>(인건비 49.1%, 유아·초중등 47.2%), 국·공유재산 10조 5,720억 원.
-            직속기관 내 공공도서관 11곳이 포진해 있어 <strong>학교도서관-공공도서관 권역별 연계</strong>가 정책적 강점입니다.
           </div>
+
+          <details>
+            <summary>참고: 면접 레시피 워크북 '3섹터·로켓 프레임'의 부산교육·사서교사 대응 해석</summary>
+            <div class="details-body">
+              <p>첨부 워크북은 미래교육을 <strong>3섹터(학교 · 공유학교 · 온라인학교)</strong>와 <strong>로켓 구조(몸통: 교육과정/인성/IB/문예체/창의융합/다문화/세계시민, 왼쪽 날개: 에듀테크/디지털인프라/디지털시민, 오른쪽 날개: 공유학교/책임돌봄/사교육경감, 추진동력: 자율권/교원역량/복지/심리정서/미래교실/안전)</strong>로 정리하고 있습니다[cite: 108, 109, 110]. 부산 사서교사 면접에서는 이를 다음과 같이 번역해 활용할 수 있습니다.</p>
+              <ul>
+                <li><strong>학교 섹터(도서관 중심 수업·독서·인성):</strong> 교과 협력수업, 「책똑똑」, 「책 읽는 학교 문화」, 공간재구조화(「별별공간」), 프로젝트 B30 독서치유.</li>
+                <li><strong>공유학교·지역협력 섹터(11개 도서관·교육발전특구):</strong> 공공도서관 권역별 지원(책 꾸러미·사람책), 13개 희망교육지구, 부산항 150주년·해양생태·평생학습관 연계.</li>
+                <li><strong>온라인·디지털 섹터(AI·플랫폼·리터러시):</strong> 「독서로」, 「책열매」, 「부산교육 AI 튜터 BeAT」, 생성형 AI 비서 「PenGPT」, 정보윤리(연 10차시) 및 팩트체크.</li>
+              </ul>
+            </div>
+          </details>
         </div>
 
         <div class="card">
           <h3>1-2. 2025년 대비 명칭 변경 4대 포인트 &amp; 2026 하반기 정책 연속성</h3>
-          <p>면접에서 구명칭을 쓰지 않도록 2026년 현행 명칭을 정확히 구분해야 합니다. 주요 키워드를 클릭하면 세부 설명이 열립니다.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -518,7 +529,7 @@
                 <li><strong class="cloze">초3·4, 중1, 고1 '독서교육 집중학년'</strong> 지정('27 진단도구 시범→'28 본격).</li>
                 <li>'독서로'-NEIS 학생부 자동 연동('27 추진), 방학 전자책 월 5권 대여, '28 공공도서관 통합 연계.</li>
                 <li>사서교사 배치율(현 16.47%) 임기 내 <strong class="cloze">30% 이상</strong> 목표 및 학교도서관진흥법 개정 추진.</li>
-                <li><em>현장 유의점:</em> 학생부 자동 기재가 실적 경쟁·부담으로 흐르지 않도록 유의하고, 교과 교사와 사서교사 간 역할 시너지 및 전담인력 배치 선행 필요.</li>
+                <li><em>현장 유의점:</em> 자동 기재가 실적 경쟁·부담으로 흐르지 않도록 유의하고, 교과 교사와 사서교사 간 역할 시너지 및 전담인력 배치 선행 필요.</li>
               </ul>
             </div>
           </div>
@@ -715,7 +726,7 @@
       <!-- SECTION 4 -->
       <section class="doc-section" id="sec-4">
         <div class="section-head">
-          <h2><span class="sec-num">4</span> 전 영역 주요 시책 총람 (공통 교직·생활·복지·행정)</h2>
+          <h2><span class="sec-num">4</span> 전 영역 주요 시책 총람 &amp; 학생특성·상담·학급·수업평가</h2>
           <button class="check-btn" data-check="sec-4">☐ 학습 완료</button>
         </div>
 
@@ -741,6 +752,18 @@
               </ul>
             </div>
           </div>
+
+          <details>
+            <summary>워크북 연계: 수업·평가 문제 해결 및 교-수-평-기 일체화 / 동아리·진로</summary>
+            <div class="details-body">
+              <p>워크북 17~22쪽에서 다루는 수업·평가 문제와 진로·동아리 설계를 도서관 협력수업에 연결할 수 있습니다[cite: 117, 118, 122].</p>
+              <ul>
+                <li><strong>수업 문제 해결:</strong> 협동학습 무임승차 방지(역할 분담·개별 성찰 기록), 동기유발·수준 맞춤·능동 참여를 위한 토의·토론, PBL, 거꾸로 수업, 하브루타, 질문 중심 수업 설계[cite: 117].</li>
+                <li><strong>평가·교-수-평-기 일체화:</strong> 수행평가 학기말 몰림 방지, 수업과 연계된 공정·신뢰성 있는 평가, 구체적 피드백 제공[cite: 118].</li>
+                <li><strong>독서·진로·동아리:</strong> 교과 연계 독서·탐구 동아리(서평·자서전·토론·북큐레이션)와 진로 탐색 활동 연계[cite: 121, 122].</li>
+              </ul>
+            </div>
+          </details>
         </div>
 
         <div class="card">
@@ -764,6 +787,19 @@
               </ul>
             </div>
           </div>
+
+          <details>
+            <summary>워크북 연계: 학생 특성별 지도(수업방해·미참여·잠자는 학생·우울/무기력/ADHD/폭력) &amp; 상담 5단계</summary>
+            <div class="details-body">
+              <p>워크북 4~7쪽 및 30~35쪽의 학생 지도·상담·생활교육 포인트를 정리했습니다[cite: 104, 105, 106, 107, 130, 132, 134, 135].</p>
+              <ul>
+                <li><strong>수업방해·미참여·잠자는 학생:</strong> 초기에는 비언어 신호·차분한 주의 환기와 1:1 개별 확인으로 안전·수면·이해 여부를 살피고, 지속 시 원인 진단, 과제 난이도 조정, 상담·가정 연계로 접근합니다[cite: 104].</li>
+                <li><strong>우울·무기력·스마트폰 과의존·ADHD·교우관계·폭력 학생:</strong> 정서적 지지와 규칙·구조화 제공, 대안 활동(독서·신체·협력 활동) 연결, 위기 징후 시 Wee/상담/보호자/전문기관 연계[cite: 105]. 성공추구·실패회피 경향과 내재적·외재적 동기 균형 지도[cite: 105].</li>
+                <li><strong>상담 과정 및 기법:</strong> 라포형성·구조화·경청·주의집중·수용과 공감·반영·재진술·개방적 질문·명료화·침묵 기법 활용, <strong>1단계 관계형성 → 2단계 문제평가 → 3단계 목표설정 → 4단계 대안탐색 → 5단계 대안적용</strong> 흐름으로 진행하며 학부모 상담 시 경청·사실 기반 소통·교육적 관점 공유에 유의합니다[cite: 107].</li>
+                <li><strong>회복적 생활교육·아동학대·성평등:</strong> 비난·처벌 위주보다 관계 회복과 책임 행동 중심 접근, 아동학대 징후 발견 시 법적 신고 의무·절차 준수, 성인지 감수성 및 예방 교육 강조[cite: 132, 134, 135].</li>
+              </ul>
+            </div>
+          </details>
         </div>
 
         <div class="card">
@@ -951,21 +987,26 @@
         </div>
 
         <div class="card">
-          <h3>6-1. 5대 영역 키워드 매칭 표</h3>
+          <h3>6-1. 영역별 키워드 매칭 표 (부산 시책 + 워크북 쟁점)</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>영역</th>
-                  <th>공통 교직 · 부산 시책 핵심 키워드</th>
+                  <th>부산 시책 · 워크북 핵심 키워드</th>
                   <th>사서교사 특화 연결 키워드</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
+                  <td><strong>교육관·교사상·경험</strong></td>
+                  <td>다함께 미래로·같이 배우고 함께 키우는 부산, <button type="button" class="kw-btn" data-kw="교직관">교육관·교사상·권위</button>, <button type="button" class="kw-btn" data-kw="경험활용">경험 성찰 및 교육적 전이</button></td>
+                  <td>학생의 질문을 키우는 사서교사, 경험(독서·협동·갈등극복)을 도서관 프로그램·협력수업으로 승화</td>
+                </tr>
+                <tr>
                   <td><strong>AI·수업혁신</strong></td>
-                  <td>부산 미래형 학교 모델, IB 탐구중심 일반화, 질문하는 수업, AI 튜터 BeAT, 서·논술형 AI 채점, 피지컬 AI('27)</td>
-                  <td>교과 연계 도서관 협력수업, RAG·AI 환각 검증, 생성형 AI 가이드라인(저작권·개인정보·윤리), IB 학문적 진실성</td>
+                  <td>부산 미래형 학교, IB 탐구중심, 질문하는 수업, AI 튜터 BeAT, 서·논술형 AI 채점, 피지컬 AI('27), 교-수-평-기 일체화</td>
+                  <td>교과 연계 도서관 협력수업, <button type="button" class="kw-btn" data-kw="AI교육찬반">생성형 AI 교육 활용</button>·가이드라인(저작권·개인정보·윤리), IB 학문적 진실성</td>
                 </tr>
                 <tr>
                   <td><strong>독서·문해력</strong></td>
@@ -973,19 +1014,19 @@
                   <td>책똑똑(두드리기-열기-나누기), AI 책열매, 독서로·독서 마라톤, 별빛도서관(초23교), 공간재구조화(독서환경개선·별별공간)</td>
                 </tr>
                 <tr>
-                  <td><strong>리터러시·시민</strong></td>
-                  <td>디지털 미디어 리터러시(150학급), 디지털 시민성·정보윤리(연 10차시), 매거진 '딘', BE 프로젝트·펜터러시, 부산항 150주년</td>
-                  <td>가짜 뉴스 팩트 체크(140학급), 정보탐색·비판적 해독, 부산영어도서관 연계, 업사이클링 도서관·해양생태 북큐레이션</td>
+                  <td><strong>리터러시·학생생활</strong></td>
+                  <td>디지털 미디어 리터러시(150학급), 정보윤리(연 10차시), 팩트체크(140학급), 매거진 '딘', <button type="button" class="kw-btn" data-kw="스마트폰제한">스마트폰 사용 제한</button></td>
+                  <td>도서관 내 스마트기기·독서 균형, 팩트체크·정보탐색 지도, BE 프로젝트·펜터러시·영어도서관, 해양생태·다문화 큐레이션</td>
                 </tr>
                 <tr>
-                  <td><strong>맞춤·돌봄·복지</strong></td>
-                  <td>기초학력 3단계 안전망, 경계선지능·난독, 프로젝트 B30(사회정서 6→'27 17차시), 학생맞춤통합지원팀, 학교 내 대안교실</td>
-                  <td>학습지원대상학생 지원협의회 연계(난독·느린학습자 자료), 독서치유·B30 도서관 쉼 공간, 긴급돌봄센터(도서관 활용)</td>
+                  <td><strong>맞춤·돌봄·상담·학급</strong></td>
+                  <td>기초학력 3단계 안전망, 희망피움교사, 프로젝트 B30, 학생맞춤통합지원팀, <button type="button" class="kw-btn" data-kw="학생특성상담">학생특성 지도·상담 5단계</button></td>
+                  <td>난독·느린학습자 맞춤 도서, 독서치유·B30 도서관 쉼 공간, 긴급돌봄센터(도서관 활용), 학급·동아리·진로 연계</td>
                 </tr>
                 <tr>
-                  <td><strong>교권·안전·행정</strong></td>
-                  <td>교육활동보호센터, 교원보호공제·법률지원단(60명), 성고충심의위 이관, AI 비서 PenGPT, 학교행정지원본부, 관계회복숙려제</td>
-                  <td>학교도서관운영위원회(법정 필수, 10명 이내) 투명 운영, PenGPT 기반 도서관 행정 경감, 저작권·개인정보 준수</td>
+                  <td><strong>갈등·교권·안전·행정</strong></td>
+                  <td>교육활동보호센터, 교원보호공제·법률지원단(60명), 성고충심의위 이관, AI 비서 PenGPT, <button type="button" class="kw-btn" data-kw="공개SNS">교사 공개 SNS</button>, 관계회복숙려제</td>
+                  <td>학교도서관운영위원회(10명 이내) 투명 운영, PenGPT 행정 경감·보안 준수, 교육공동체 소통·공감·책무성</td>
                 </tr>
               </tbody>
             </table>
@@ -996,18 +1037,18 @@
           <h3>6-2. 구상 10분 + 면접 10분 실전 3단계 답변 공식</h3>
           <div class="strategy-grid">
             <div class="strategy-step">
-              <strong>1단계 · 비전·시책 기반 두괄식 결론</strong>
-              질문의 핵심 주제를 부산교육 비전(<strong>다함께 미래로, 앞서가는 부산교육</strong>) 및 4대 역점과제와 즉시 연결해 입장을 선명히 밝힙니다. 교육부 「학교 독서교육 활성화 방안」('주도적 독자', 집중학년)과 부산 2026~2027 연속성(사회정서 확대, 문학·독서 강조)을 엮어 거시적 안목을 드러냅니다.
+              <strong>1단계 · 비전·입장 기반 두괄식 결론</strong>
+              질문의 핵심 주제를 부산교육 비전(<strong>다함께 미래로, 앞서가는 부산교육</strong>) 및 4대 역점과제(또는 교직관·찬반 입장)와 즉시 연결해 선명히 밝힙니다. 찬반·갈등·경험 문항에서도 일방적 단정이나 변명 대신 교육적 기준과 성찰을 먼저 제시합니다.
             </div>
             <div class="strategy-step">
-              <strong>2단계 · 사서교사 3층위 실행 방안</strong>
-              ① <strong>수업·교육과정:</strong> 전문적학습공동체 연계 질문·탐구 협력수업, 독서로·책열매·BeAT 활용, AI 가이드라인(저작권·팩트체크) 지도<br />
-              ② <strong>공간·문화:</strong> 책똑똑·별빛도서관·B30 독서치유 쉼 공간·공간재구조화<br />
-              ③ <strong>복지·협력:</strong> 학습지원협의회·학생맞춤통합지원 연계 맞춤 도서, 공공도서관 책 꾸러미·사람책 활용
+              <strong>2단계 · 사서교사 3층위 실행 / 경험 전이</strong>
+              ① <strong>수업·교육과정:</strong> 교과 협력수업, 독서로·책열매·BeAT 활용, 저작권·팩트체크 지도<br />
+              ② <strong>공간·문화·학생지도:</strong> 책똑똑·별빛도서관·B30 독서치유·학생 특성별 맞춤형 지원<br />
+              ③ <strong>복지·협력·소통:</strong> 학습지원협의회·학생맞춤통합지원, 공공도서관 책 꾸러미·사람책, 교육공동체 소통
             </div>
             <div class="strategy-step">
               <strong>3단계 · 법적·윤리적 책무성 매듭</strong>
-              <strong>학교도서관운영위원회</strong>를 통한 투명한 예산·장서 심의(수집·폐기·제적), 개인정보·저작권 법령 준수, <strong>AI 비서 PenGPT</strong>를 활용한 행정 효율화, 교권 존중 및 청렴·적극행정의 자세로 마무리합니다.
+              <strong>학교도서관운영위원회</strong>를 통한 투명한 예산·장서 심의, 개인정보·저작권·SNS/디지털 윤리 준수, <strong>AI 비서 PenGPT</strong>를 활용한 행정 효율화, 교권 존중 및 청렴·적극행정의 자세로 마무리합니다.
             </div>
           </div>
         </div>
