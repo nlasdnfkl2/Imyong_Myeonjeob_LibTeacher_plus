@@ -15,7 +15,7 @@
         <button class="menu-btn" id="openDrawerBtn" aria-label="목차 열기">☰</button>
         <div>
           <span class="brand-title">2027 부산 사서교사 2차 면접 시책 정리</span>
-          <span class="brand-sub">부산교육청 「2026 주요업무계획」 + 하반기 공약·독서정책 + 면접 레시피 워크북 반영</span>
+          <span class="brand-sub">부산교육청 「2026 주요업무계획」 + 2026_sichaek.pdf 원문 연계 + 면접 레시피 워크북 반영</span>
         </div>
       </div>
 
@@ -56,7 +56,7 @@
     <div id="mobileNavMount"></div>
   </aside>
 
-  <!-- Keyword Definition Modal -->
+  <!-- Keyword Definition Modal + 2026_sichaek.pdf Preview -->
   <div class="modal-backdrop" id="kwModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="kwModalTitle">
     <div class="kw-modal" id="kwModal">
       <div class="kw-modal-head">
@@ -66,6 +66,7 @@
         </div>
         <button class="kw-close" id="kwModalClose" aria-label="설명 닫기">✕</button>
       </div>
+
       <div class="kw-section">
         <strong>📌 정책 · 제도 · 지도 원리 핵심 정의</strong>
         <p id="kwModalDef"></p>
@@ -77,6 +78,25 @@
       <div class="kw-section tip">
         <strong>🎤 2차 면접 답변 한 줄 팁</strong>
         <p id="kwModalTip"></p>
+      </div>
+
+      <div class="kw-pdf-box" id="kwPdfBox">
+        <div class="kw-pdf-head">
+          <div>
+            <strong>📄 원문 시책 PDF(2026_sichaek.pdf) 전후 내용 보기</strong>
+            <span class="kw-pdf-meta" id="kwPdfMeta">PDF 페이지 안내</span>
+          </div>
+          <div class="kw-pdf-actions">
+            <button type="button" class="btn" id="kwPdfPrevBtn" title="이전 페이지 보기">◀ 이전 쪽</button>
+            <button type="button" class="btn" id="kwPdfHomeBtn" title="지정 기준 페이지로 이동">🎯 기준 쪽</button>
+            <button type="button" class="btn" id="kwPdfNextBtn" title="다음 페이지 보기">다음 쪽 ▶</button>
+            <a href="2026_sichaek.pdf#page=1" target="_blank" rel="noopener noreferrer" class="btn active" id="kwPdfExternalBtn">↗ 새 창에서 보기</a>
+          </div>
+        </div>
+        <p class="kw-pdf-note" id="kwPdfNote"></p>
+        <div class="kw-pdf-frame-wrap">
+          <iframe id="kwPdfFrame" class="kw-pdf-frame" title="2026_sichaek.pdf 원문 미리보기" loading="lazy"></iframe>
+        </div>
       </div>
     </div>
   </div>
@@ -138,7 +158,7 @@
         </div>
         <h1>2027학년도 부산 사서교사 2차 면접 시책 완벽 정리</h1>
         <p>
-          「2026 주요업무계획」(2025.12.31. 확정)과 2026 하반기 공약·독서정책을 기반으로 하되, 《임용 면접 레시피 워크북》의 교직관·경험·생각·학생특성·학급·갈등·상담·교권·수업평가·안전인권 문항(23개)과 지도 프레임워크를 부산교육 및 사서교사 직무 맥락으로 통합했습니다.
+          「2026 주요업무계획」(2025.12.31. 확정)과 2026 하반기 공약·독서정책을 기반으로 하되, 《임용 면접 레시피 워크북》의 교직관·경험·생각·학생특성·학급·갈등·상담·교권·수업평가·안전인권 문항(23개)과 지도 프레임워크를 부산교육 및 사서교사 직무 맥락으로 통합했습니다. 점선 밑줄 키워드를 누르면 요약 팝업과 <code>2026_sichaek.pdf</code> 원문 전후 페이지 바로보기를 제공합니다.
         </p>
         <div class="hero-stats">
           <div class="hero-stat">
@@ -391,7 +411,7 @@
         <div class="card">
           <h3>1-1. 비전, 슬로건, 3대 추진방향과 4대 역점과제의 연결 구조</h3>
           <p>
-            부산교육의 최상위 비전은 <strong class="cloze">다함께 미래로, 앞서가는 부산교육</strong>이고, 슬로건은 <strong class="cloze">같이 배우고, 함께 키우는 부산</strong>입니다. 2026 주요업무계획 방향 도식에는 별도의 '지표' 항목 없이 비전·슬로건 아래 <strong>3대 추진방향(9개 중과제)</strong>과 <strong>4대 역점과제(12개 세부 영역)</strong>가 맞물리는 구조로 설계되어 있습니다.
+            부산교육의 최상위 비전은 <strong class="cloze"><button type="button" class="kw-btn" data-kw="교직관">다함께 미래로, 앞서가는 부산교육</button></strong>이고, 슬로건은 <strong class="cloze">같이 배우고, 함께 키우는 부산</strong>입니다. 2026 주요업무계획 방향 도식에는 별도의 '지표' 항목 없이 비전·슬로건 아래 <strong>3대 추진방향(9개 중과제)</strong>과 <strong>4대 역점과제(12개 세부 영역)</strong>가 맞물리는 구조로 설계되어 있습니다.
           </p>
           <div class="table-wrap">
             <table>
@@ -438,7 +458,7 @@
                   <td><strong>역점과제 2</strong></td>
                   <td><span class="cloze">학력과 마음을 함께 키우는 맞춤교육</span></td>
                   <td>"배움의 속도와 마음의 상태를 함께 살피는 맞춤교육": 맞춤형 학력 신장 / 심리·정서 돌봄 / 진로·진학</td>
-                  <td>문해력·수리력 강화(2-1-1), 책똑똑 문해력, <button type="button" class="kw-btn" data-kw="B30">프로젝트 B30</button> 독서치유·진로독서</td>
+                  <td>문해력·수리력 강화(2-1-1), <button type="button" class="kw-btn" data-kw="책똑똑">책똑똑 문해력</button>, <button type="button" class="kw-btn" data-kw="B30">프로젝트 B30</button> 독서치유·진로독서</td>
                 </tr>
                 <tr>
                   <td><strong>역점과제 3</strong></td>
@@ -450,7 +470,7 @@
                   <td><strong>역점과제 4</strong></td>
                   <td><span class="cloze">지혜로운 인재로 성장하는 시민교육</span></td>
                   <td>"지역과 세계를 이해하고 책임있게 행동하는 시민교육": 민주시민 / 생태·해양 / 글로벌 교육</td>
-                  <td>디지털 시민성·정보윤리(팩트체크), 생태·해양 북큐레이션, 영어도서관</td>
+                  <td>디지털 시민성·정보윤리(<button type="button" class="kw-btn" data-kw="팩트체크">팩트체크</button>), 생태·해양 북큐레이션, 영어도서관</td>
                 </tr>
               </tbody>
             </table>
@@ -465,11 +485,11 @@
           <details>
             <summary>참고: 면접 레시피 워크북 '3섹터·로켓 프레임'의 부산교육·사서교사 대응 해석</summary>
             <div class="details-body">
-              <p>첨부 워크북은 미래교육을 <strong>3섹터(학교 · 공유학교 · 온라인학교)</strong>와 <strong>로켓 구조(몸통: 교육과정/인성/IB/문예체/창의융합/다문화/세계시민, 왼쪽 날개: 에듀테크/디지털인프라/디지털시민, 오른쪽 날개: 공유학교/책임돌봄/사교육경감, 추진동력: 자율권/교원역량/복지/심리정서/미래교실/안전)</strong>로 정리하고 있습니다[cite: 108, 109, 110]. 부산 사서교사 면접에서는 이를 다음과 같이 번역해 활용할 수 있습니다.</p>
+              <p>첨부 워크북은 미래교육을 <strong>3섹터(학교 · 공유학교 · 온라인학교)</strong>와 <strong>로켓 구조(몸통: 교육과정/인성/IB/문예체/창의융합/다문화/세계시민, 왼쪽 날개: 에듀테크/디지털인프라/디지털시민, 오른쪽 날개: 공유학교/책임돌봄/사교육경감, 추진동력: 자율권/교원역량/복지/심리정서/미래교실/안전)</strong>로 정리하고 있습니다. 부산 사서교사 면접에서는 이를 다음과 같이 번역해 활용할 수 있습니다.</p>
               <ul>
-                <li><strong>학교 섹터(도서관 중심 수업·독서·인성):</strong> 교과 협력수업, 「책똑똑」, 「책 읽는 학교 문화」, 공간재구조화(「별별공간」), 프로젝트 B30 독서치유.</li>
-                <li><strong>공유학교·지역협력 섹터(11개 도서관·교육발전특구):</strong> 공공도서관 권역별 지원(책 꾸러미·사람책), 13개 희망교육지구, 부산항 150주년·해양생태·평생학습관 연계.</li>
-                <li><strong>온라인·디지털 섹터(AI·플랫폼·리터러시):</strong> 「독서로」, 「책열매」, 「부산교육 AI 튜터 BeAT」, 생성형 AI 비서 「PenGPT」, 정보윤리(연 10차시) 및 팩트체크.</li>
+                <li><strong>학교 섹터(도서관 중심 수업·독서·인성):</strong> 교과 협력수업, <button type="button" class="kw-btn" data-kw="책똑똑">책똑똑</button>, 「책 읽는 학교 문화」, 공간재구조화(<button type="button" class="kw-btn" data-kw="별별공간">별별공간</button>), <button type="button" class="kw-btn" data-kw="B30">프로젝트 B30</button> 독서치유.</li>
+                <li><strong>공유학교·지역협력 섹터(11개 도서관·교육발전특구):</strong> 공공도서관 권역별 지원(<button type="button" class="kw-btn" data-kw="책꾸러미">책 꾸러미 · 사람책</button>), 13개 희망교육지구, 부산항 150주년·해양생태·평생학습관 연계.</li>
+                <li><strong>온라인·디지털 섹터(AI·플랫폼·리터러시):</strong> <button type="button" class="kw-btn" data-kw="독서로">독서로</button>, <button type="button" class="kw-btn" data-kw="책열매">책열매</button>, <button type="button" class="kw-btn" data-kw="BeAT">부산교육 AI 튜터 BeAT</button>, 생성형 AI 비서 <button type="button" class="kw-btn" data-kw="PenGPT">PenGPT</button>, <button type="button" class="kw-btn" data-kw="정보윤리10차시">정보윤리(연 10차시)</button> 및 <button type="button" class="kw-btn" data-kw="팩트체크">팩트체크</button>.</li>
               </ul>
             </div>
           </details>
@@ -525,10 +545,10 @@
               <h4>교육부 「학교 독서교육 활성화 방안」 <span class="tag tag-lib">2026.7.2 발표</span></h4>
               <ul>
                 <li>학생 종합독서율(94.6%)은 높으나 평균 독서량(36권→31.5권) 감소 대응, 모든 학생을 <strong class="cloze"><button type="button" class="kw-btn" data-kw="주도적독자">'주도적 독자'</button></strong>로 양성.</li>
-                <li>2030년까지 매년 1,000개 교과 연계 독서수업 모델 '독서로' 탑재 및 매년 40개교 '수업 중심 독서교육 선도학교' 지정.</li>
+                <li>2030년까지 매년 1,000개 교과 연계 독서수업 모델 '<button type="button" class="kw-btn" data-kw="독서로">독서로</button>' 탑재 및 매년 40개교 '수업 중심 독서교육 선도학교' 지정.</li>
                 <li><strong class="cloze">초3·4, 중1, 고1 '독서교육 집중학년'</strong> 지정('27 진단도구 시범→'28 본격).</li>
-                <li>'독서로'-NEIS 학생부 자동 연동('27 추진), 방학 전자책 월 5권 대여, '28 공공도서관 통합 연계.</li>
-                <li>사서교사 배치율(현 16.47%) 임기 내 <strong class="cloze">30% 이상</strong> 목표 및 학교도서관진흥법 개정 추진.</li>
+                <li>'<button type="button" class="kw-btn" data-kw="독서로">독서로</button>'-NEIS 학생부 자동 연동('27 추진), 방학 전자책 월 5권 대여, '28 공공도서관 통합 연계.</li>
+                <li>사서교사 배치율(현 16.47%) 임기 내 <strong class="cloze">30% 이상</strong> 목표 및 <button type="button" class="kw-btn" data-kw="학교도서관진흥법">학교도서관진흥법</button> 개정 추진.</li>
                 <li><em>현장 유의점:</em> 자동 기재가 실적 경쟁·부담으로 흐르지 않도록 유의하고, 교과 교사와 사서교사 간 역할 시너지 및 전담인력 배치 선행 필요.</li>
               </ul>
             </div>
@@ -549,9 +569,9 @@
             <ul>
               <li>문해력·수리력 향상 프로그램 &amp; 고차원적 사고력 중심 서·논술형 평가 문항 개발·보급</li>
               <li><strong>부산 미래형 학교</strong> 모델 구축(디지털·AI 모델학교, <button type="button" class="kw-btn" data-kw="IB교육과정">IB 탐구중심</button> 수업·평가 일반화, 미래형 다행복학교)</li>
-              <li>생성형 AI <strong class="cloze"><button type="button" class="kw-btn" data-kw="BeAT">「부산교육 AI 튜터 BeAT」</button></strong> 보급 &amp; 교수·학습자용 생성형 AI 활용 가이드라인 마련</li>
+              <li>생성형 AI <strong class="cloze"><button type="button" class="kw-btn" data-kw="BeAT">「부산교육 AI 튜터 BeAT」</button></strong> 보급 &amp; 교수·학습자용 <button type="button" class="kw-btn" data-kw="AI가이드라인">생성형 AI 활용 가이드라인</button> 마련</li>
               <li>사회정서교육 전면 확산(예방-발견-개입-치유 체계 &amp; <strong class="cloze"><button type="button" class="kw-btn" data-kw="B30">「프로젝트 B30」</button></strong>)</li>
-              <li><strong class="kw-btn" data-kw="학생맞춤통합지원">학생맞춤통합지원</strong> 본격 추진 &amp; 학업 중단 예방 <strong>학교 내 대안교실</strong> 운영</li>
+              <li><strong class="cloze"><button type="button" class="kw-btn" data-kw="학생맞춤통합지원">학생맞춤통합지원</button></strong> 본격 추진 &amp; 학업 중단 예방 <strong>학교 내 대안교실</strong> 운영</li>
               <li>(가칭)부산학생해양수련원 설립 추진, 생애주기별 환경교육 표준안, 해양생태 리더학교, 부산항 개항 150주년 체험교육</li>
             </ul>
           </div>
@@ -565,7 +585,7 @@
             </ul>
             <h4>초등학생</h4>
             <ul>
-              <li>수준별 <strong class="cloze"><button type="button" class="kw-btn" data-kw="책똑똑">책똑똑 문해력</button></strong> 개발·보급 / AI 활용 방과후 프로그램 전면 무상</li>
+              <li>수준별 <strong class="cloze"><button type="button" class="kw-btn" data-kw="책똑똑">책똑똑 문해력</button></strong> 개발·보급 / AI 활용 <button type="button" class="kw-btn" data-kw="방과후돌봄">방과후 프로그램</button> 전면 무상</li>
               <li>초등 문화예술체험 활동비 중·고 수준 상향 / 저학년 <strong>관계회복숙려제</strong> 도입</li>
               <li>찾아가는 학생안전체험버스 / 영어활용능력 향상 <strong>BE(Busan English) 프로젝트</strong></li>
             </ul>
@@ -590,7 +610,7 @@
             <h4>학부모·시민</h4>
             <ul>
               <li><strong>사립유치원 전면 무상교육</strong> / 모든 중학교 신입생 <strong>체육복</strong> 지원 / 저소득층 <strong>졸업앨범비</strong> 지원 확대</li>
-              <li>학부모 대상 AI 교육 확대, 초등 방과후·돌봄 통합플랫폼, 학부모 아카데미+(플러스)</li>
+              <li>학부모 대상 AI 교육 확대, 초등 <button type="button" class="kw-btn" data-kw="방과후돌봄">방과후·돌봄 통합플랫폼</button>, 학부모 아카데미+(플러스)</li>
             </ul>
           </div>
         </div>
@@ -663,7 +683,7 @@
           </div>
 
           <div class="kw-bar">
-            <span class="kw-bar-label">💡 클릭해서 바로 외우는 3-1 핵심 키워드</span>
+            <span class="kw-bar-label">💡 클릭해서 요약 팝업과 2026_sichaek.pdf 원문 전후 페이지를 확인하는 3-1 핵심 키워드</span>
             <button type="button" class="kw-btn" data-kw="책똑똑">책·똑똑</button>
             <button type="button" class="kw-btn" data-kw="책열매">책열매</button>
             <button type="button" class="kw-btn" data-kw="독서로">독서로</button>
@@ -680,7 +700,7 @@
           </p>
           <ul>
             <li><strong>연구·진단·교재:</strong> 교육정책연구소 연구 수행 <span class="tag tag-pledge">공약</span><span class="tag tag-new">신규</span>, 문항개발단 워크숍(2회), <strong>CBT 진단검사</strong> 도입(희망 초·중·고), 중·고 문해력 향상 독서교육 도움자료(11월), 서·논술형 평가 문항(1~8월 초 2종, 9~12월 중·고 각 1종).</li>
-            <li><strong>학교급별·도서관 프로그램:</strong> 초3 문해력 신장 교재(7월)·방학 프로그램, 독서교육 수업 모델 연구학교(초 3교), 저·중·고 단계별 <strong class="cloze">「책똑똑 문해력」 월 1회 보급</strong>, 초등 AI 수학 '똑똑! 수학탐험대', 공공도서관 <strong class="cloze">「문해력·수리력 읽음채움 프로젝트」</strong>, 3월 전체 초 한글 해득 진단 및 한글책임교육(3·8월 자료 2종, 컨설팅, 연구회 1팀, 연수 100명).</li>
+            <li><strong>학교급별·도서관 프로그램:</strong> 초3 문해력 신장 교재(7월)·방학 프로그램, 독서교육 수업 모델 연구학교(초 3교), 저·중·고 단계별 <strong class="cloze"><button type="button" class="kw-btn" data-kw="책똑똑">「책똑똑 문해력」 월 1회 보급</button></strong>, 초등 AI 수학 '똑똑! 수학탐험대', 공공도서관 <strong class="cloze">「문해력·수리력 읽음채움 프로젝트」</strong>, 3월 전체 초 한글 해득 진단 및 한글책임교육(3·8월 자료 2종, 컨설팅, 연구회 1팀, 연수 100명).</li>
             <li><strong>부산 기초학력 3단계 안전망 <span class="tag tag-pledge">공약</span>:</strong>
               1단계 <strong class="cloze"><button type="button" class="kw-btn" data-kw="기초학력3단계">교실 안</button></strong>(기초학력지원강사제 정규수업 협력, 학력다짐·학력올림·학습도움닫기) →
               2단계 <strong class="cloze">학교 안</strong>(두드림학교 다중지원팀, 자기주도학습 기반) →
@@ -707,7 +727,7 @@
                 <li><strong class="cloze"><button type="button" class="kw-btn" data-kw="BeAT">「부산교육 AI 튜터 BeAT」</button></strong> <span class="tag tag-pledge">공약</span>: MS Azure Open AI 기반, 교사에게는 '보조교사'(교안·요약·퀴즈·RAG 탑재), 학생에게는 '학습튜터'(질의응답·자소서·면접), 교사·학생 연수 각 60교</li>
                 <li><strong>생성형 AI 활용 가이드라인:</strong> 개인정보·<strong class="cloze"><button type="button" class="kw-btn" data-kw="AI가이드라인">저작권·윤리</button></strong> 위험요소 반영 사례 중심 기준</li>
                 <li><strong>디지털 미디어 리터러시 <span class="tag tag-pledge">공약</span>:</strong> 영상물 바로보기·게임 리터러시(초·중·고 <strong>150학급</strong>, 유 16학급, 학부모 3회, 학교 밖·이주배경 26학급), 가족 캠프(7월)</li>
-                <li><strong>디지털 시민성·정보윤리 <span class="tag tag-pledge">공약</span>:</strong> SNS 혐오·차별 근절(초 180학급), <strong class="cloze"><button type="button" class="kw-btn" data-kw="팩트체크">가짜 뉴스 팩트 체크(초·중 140학급)</button></strong>, 진로탐색(30학급), 특강 2,000회, 윤리캠프(20팀), 매거진 <strong class="cloze">'딘'</strong>, 단위학교 <strong>연간 10시간(학기당 2회) 이상</strong> 의무 편성</li>
+                <li><strong>디지털 시민성·정보윤리 <span class="tag tag-pledge">공약</span>:</strong> SNS 혐오·차별 근절(초 180학급), <strong class="cloze"><button type="button" class="kw-btn" data-kw="팩트체크">가짜 뉴스 팩트 체크(초·중 140학급)</button></strong>, 진로탐색(30학급), 특강 2,000회, 윤리캠프(20팀), 매거진 <strong class="cloze">'딘'</strong>, 단위학교 <strong class="cloze"><button type="button" class="kw-btn" data-kw="정보윤리10차시">연간 10시간(학기당 2회) 이상</button></strong> 의무 편성</li>
               </ul>
             </div>
           </div>
@@ -756,11 +776,11 @@
           <details>
             <summary>워크북 연계: 수업·평가 문제 해결 및 교-수-평-기 일체화 / 동아리·진로</summary>
             <div class="details-body">
-              <p>워크북 17~22쪽에서 다루는 수업·평가 문제와 진로·동아리 설계를 도서관 협력수업에 연결할 수 있습니다[cite: 117, 118, 122].</p>
+              <p>워크북 17~22쪽에서 다루는 수업·평가 문제와 진로·동아리 설계를 도서관 협력수업에 연결할 수 있습니다.</p>
               <ul>
-                <li><strong>수업 문제 해결:</strong> 협동학습 무임승차 방지(역할 분담·개별 성찰 기록), 동기유발·수준 맞춤·능동 참여를 위한 토의·토론, PBL, 거꾸로 수업, 하브루타, 질문 중심 수업 설계[cite: 117].</li>
-                <li><strong>평가·교-수-평-기 일체화:</strong> 수행평가 학기말 몰림 방지, 수업과 연계된 공정·신뢰성 있는 평가, 구체적 피드백 제공[cite: 118].</li>
-                <li><strong>독서·진로·동아리:</strong> 교과 연계 독서·탐구 동아리(서평·자서전·토론·북큐레이션)와 진로 탐색 활동 연계[cite: 121, 122].</li>
+                <li><strong>수업 문제 해결:</strong> 협동학습 무임승차 방지(역할 분담·개별 성찰 기록), 동기유발·수준 맞춤·능동 참여를 위한 토의·토론, PBL, 거꾸로 수업, 하브루타, 질문 중심 수업 설계.</li>
+                <li><strong>평가·교-수-평-기 일체화:</strong> 수행평가 학기말 몰림 방지, 수업과 연계된 공정·신뢰성 있는 평가, 구체적 피드백 제공.</li>
+                <li><strong>독서·진로·동아리:</strong> 교과 연계 독서·탐구 동아리(서평·자서전·토론·북큐레이션)와 진로 탐색 활동 연계.</li>
               </ul>
             </div>
           </details>
@@ -773,7 +793,7 @@
               <h4>마음건강 · 방과후돌봄 · 인성·학폭·양성평등</h4>
               <ul>
                 <li>마음건강 <strong class="cloze"><button type="button" class="kw-btn" data-kw="B30">「마음성장 프로젝트 B30」</button></strong>: 사회정서·생명존중 각 <strong>6차시 이상</strong> 필수, 매월 10일 <strong>마음지킴의 날</strong>, 마음챙김학교(145교), 전문상담인력 전 학교 100%, 학교위기관리위원회 매월 개최, 3월 Wee센터 개편, 정신건강전문가 긴급지원팀 <span class="tag tag-pledge">공약</span>, 마음쉼표 <span class="tag tag-new">신규</span>, 하트포유, 가족스캐치</li>
-                <li><strong class="kw-btn" data-kw="방과후돌봄">부산 방과후·돌봄</strong>: 유치원 7~22시 돌봄·특색(50개원) <span class="tag tag-new">신규</span>, 초등 전교 20시까지 돌봄(조·석식 무상), <strong>초1~2 방과후 주 10시간 무상</strong>, <strong>초3 방과후 이용권(연 50만 원 이내)</strong>, (가칭)통합플랫폼 <span class="tag tag-pledge">공약</span><span class="tag tag-new">신규</span>, 늘봄전용학교, 도서관·유치원 활용 긴급돌봄센터(16기관), 우리동네자람터(16기관)</li>
+                <li><strong class="cloze"><button type="button" class="kw-btn" data-kw="방과후돌봄">부산 방과후·돌봄</button></strong>: 유치원 7~22시 돌봄·특색(50개원) <span class="tag tag-new">신규</span>, 초등 전교 20시까지 돌봄(조·석식 무상), <strong>초1~2 방과후 주 10시간 무상</strong>, <strong>초3 방과후 이용권(연 50만 원 이내)</strong>, (가칭)통합플랫폼 <span class="tag tag-pledge">공약</span><span class="tag tag-new">신규</span>, 늘봄전용학교, 도서관·유치원 활용 긴급돌봄센터(16기관), 우리동네자람터(16기관)</li>
                 <li>인성·문예체·학부모·노사: 1학교 1인성 브랜드, 언어순화, 인성교육통합플랫폼 앱, 1학교 1예술동아리·1학생 1악기, (가칭)덕도예술마루 <span class="tag tag-pledge">공약</span>, 1학생 1스포츠, 초등 생존수영, 학부모 아카데미+·씨앗동아리(165팀), 교육공무직 근무일수 확대(조리 320일·특수실무 305일) <span class="tag tag-pledge">공약</span>·소송 책임보험 <span class="tag tag-new">신규</span></li>
                 <li>학폭·양성평등: 일기예보 프로젝트("1교1건씩! 자체 해결 Up, 심의 Down"), 어울림 11차시+, <strong>저학년 관계회복 숙려제</strong> <span class="tag tag-new">신규</span>, 초등 보직교사 증치 <span class="tag tag-new">신규</span>, 푸른꿈교실, 전담조사관(125명, 1:2 멘토링 <span class="tag tag-new">신규</span>), 관계회복지원단(70명), 피해학생 치료·법률지원, 7호+ SPO 멘토링 <span class="tag tag-new">신규</span> / <strong class="cloze"><button type="button" class="kw-btn" data-kw="성고충심의위">학교 성고충심의위 시교육청 전면 이관</button></strong> <span class="tag tag-new">신규</span></li>
               </ul>
@@ -791,12 +811,12 @@
           <details>
             <summary>워크북 연계: 학생 특성별 지도(수업방해·미참여·잠자는 학생·우울/무기력/ADHD/폭력) &amp; 상담 5단계</summary>
             <div class="details-body">
-              <p>워크북 4~7쪽 및 30~35쪽의 학생 지도·상담·생활교육 포인트를 정리했습니다[cite: 104, 105, 106, 107, 130, 132, 134, 135].</p>
+              <p>워크북 4~7쪽 및 30~35쪽의 학생 지도·상담·생활교육 포인트를 정리했습니다.</p>
               <ul>
-                <li><strong>수업방해·미참여·잠자는 학생:</strong> 초기에는 비언어 신호·차분한 주의 환기와 1:1 개별 확인으로 안전·수면·이해 여부를 살피고, 지속 시 원인 진단, 과제 난이도 조정, 상담·가정 연계로 접근합니다[cite: 104].</li>
-                <li><strong>우울·무기력·스마트폰 과의존·ADHD·교우관계·폭력 학생:</strong> 정서적 지지와 규칙·구조화 제공, 대안 활동(독서·신체·협력 활동) 연결, 위기 징후 시 Wee/상담/보호자/전문기관 연계[cite: 105]. 성공추구·실패회피 경향과 내재적·외재적 동기 균형 지도[cite: 105].</li>
-                <li><strong>상담 과정 및 기법:</strong> 라포형성·구조화·경청·주의집중·수용과 공감·반영·재진술·개방적 질문·명료화·침묵 기법 활용, <strong>1단계 관계형성 → 2단계 문제평가 → 3단계 목표설정 → 4단계 대안탐색 → 5단계 대안적용</strong> 흐름으로 진행하며 학부모 상담 시 경청·사실 기반 소통·교육적 관점 공유에 유의합니다[cite: 107].</li>
-                <li><strong>회복적 생활교육·아동학대·성평등:</strong> 비난·처벌 위주보다 관계 회복과 책임 행동 중심 접근, 아동학대 징후 발견 시 법적 신고 의무·절차 준수, 성인지 감수성 및 예방 교육 강조[cite: 132, 134, 135].</li>
+                <li><strong>수업방해·미참여·잠자는 학생:</strong> 초기에는 비언어 신호·차분한 주의 환기와 1:1 개별 확인으로 안전·수면·이해 여부를 살피고, 지속 시 원인 진단, 과제 난이도 조정, 상담·가정 연계로 접근합니다.</li>
+                <li><strong>우울·무기력·<button type="button" class="kw-btn" data-kw="스마트폰제한">스마트폰 과의존</button>·ADHD·교우관계·폭력 학생:</strong> 정서적 지지와 규칙·구조화 제공, 대안 활동(독서·신체·협력 활동) 연결, 위기 징후 시 Wee/상담/보호자/전문기관 연계. 성공추구·실패회피 경향과 내재적·외재적 동기 균형 지도.</li>
+                <li><strong><button type="button" class="kw-btn" data-kw="학생특성상담">상담 과정 및 기법</button>:</strong> 라포형성·구조화·경청·주의집중·수용과 공감·반영·재진술·개방적 질문·명료화·침묵 기법 활용, <strong>1단계 관계형성 → 2단계 문제평가 → 3단계 목표설정 → 4단계 대안탐색 → 5단계 대안적용</strong> 흐름으로 진행하며 학부모 상담 시 경청·사실 기반 소통·교육적 관점 공유에 유의합니다.</li>
+                <li><strong>회복적 생활교육·아동학대·성평등:</strong> 비난·처벌 위주보다 관계 회복과 책임 행동 중심 접근, 아동학대 징후 발견 시 법적 신고 의무·절차 준수, 성인지 감수성 및 예방 교육 강조.</li>
               </ul>
             </div>
           </details>
@@ -821,7 +841,7 @@
                 <li>학교문화·지역협력: 다행복학교(49교) &amp; 미래형 다행복학교 <span class="tag tag-pledge">공약</span>, 13개 <strong>희망교육지구</strong>·부산마을교육공동체(41단체), 학력인정 평생교육·문해교육</li>
                 <li>교육시설·예산: 학교시설 개방 확대, 원도심 폐교 활용, 학교복합시설, 주민참여예산제(30명), 목적사업비→통합사업비 전환</li>
                 <li>인사·연수·정보: 교무행정전담팀 확대, 원도심·서부산·IB 가산점/초빙제, 학습연구년제(43명), <strong>K-에듀파인 재해복구시스템(DRS)</strong> <span class="tag tag-new">신규</span>, 교데통 데이터 통합</li>
-                <li>청렴·민원: 청백리 서포터즈·PenGPT 활용 반부패 안내, 국민행복민원실, 민원예보, 24시간 챗봇 <strong class="cloze">「알리도」</strong>, 모바일 <strong class="cloze">「톡서비스」</strong></li>
+                <li>청렴·민원: 청백리 서포터즈·<button type="button" class="kw-btn" data-kw="PenGPT">PenGPT</button> 활용 반부패 안내, 국민행복민원실, 민원예보, 24시간 챗봇 <strong class="cloze">「알리도」</strong>, 모바일 <strong class="cloze">「톡서비스」</strong></li>
               </ul>
             </div>
           </div>
@@ -866,7 +886,7 @@
                   <td>3</td>
                   <td><strong class="cloze"><button type="button" class="kw-btn" data-kw="도서관운영위">학교도서관운영위원회</button></strong></td>
                   <td>초·중·고·특수</td>
-                  <td><span class="cloze">학교도서관진흥법 제10조</span></td>
+                  <td><span class="cloze"><button type="button" class="kw-btn" data-kw="학교도서관진흥법">학교도서관진흥법 제10조</button></span></td>
                   <td><strong class="cloze">10명 이내</strong> (위원장, 부위원장, 간사, 교사·학부모·외부위원 등)</td>
                   <td>법정 / <span class="tag tag-req">필수</span></td>
                   <td>도서관 운영계획, 자료 구입 예산 책정, 장서 폐기·제적, 행사·활동 심의 주관</td>
@@ -905,7 +925,7 @@
                   <td>학교보건법 §9·11 / 자살예방 조례 §4</td>
                   <td>마음건강 5명 내외 / 위기관리 10명 내외(학교장 위원장, 매월 의무 개최)</td>
                   <td>비법정(10) · 법정(15) / <span class="tag tag-req">필수</span></td>
-                  <td>프로젝트 B30 및 위기학생 정서 치유(독서치료·도서관 쉼 공간) 연계</td>
+                  <td><button type="button" class="kw-btn" data-kw="B30">프로젝트 B30</button> 및 위기학생 정서 치유(독서치료·도서관 쉼 공간) 연계</td>
                 </tr>
               </tbody>
             </table>
@@ -935,17 +955,17 @@
                 <tr>
                   <td><strong>정보윤리교육</strong> <span class="tag tag-req">필수</span></td>
                   <td>초·중·고·특수 <strong class="cloze"><button type="button" class="kw-btn" data-kw="정보윤리10차시">연 10차시</button></strong>(학기당 2회) 이상 (AI 윤리 1, 사이버 도박 2, 딥페이크 1, 과의존 학기당 1회+ 포함)</td>
-                  <td>정보활용수업 내 가짜뉴스 팩트체크, 생성형 AI 윤리·저작권·출처 표기 지도 연계</td>
+                  <td>정보활용수업 내 <button type="button" class="kw-btn" data-kw="팩트체크">가짜뉴스 팩트체크</button>, 생성형 AI 윤리·<button type="button" class="kw-btn" data-kw="AI가이드라인">저작권</button>·출처 표기 지도 연계</td>
                 </tr>
                 <tr>
                   <td><strong>디지털 역량 / 정보(SW·AI)</strong> <span class="tag tag-req">필수</span></td>
                   <td>디지털 역량(<strong class="cloze">4차시</strong>) / 정보 SW·AI(초1~2·3~4 각 17h, 5~6학년 34h+, 중학교 '25 이후 신입생 <strong class="cloze">68h+</strong>)</td>
-                  <td>디지털 미디어 리터러시·AI 튜터 BeAT 정보탐색 지도 (※ 선택 교과로 중학교 정보 교과 68시간 대체 불가 유의)</td>
+                  <td>디지털 미디어 리터러시·<button type="button" class="kw-btn" data-kw="BeAT">AI 튜터 BeAT</button> 정보탐색 지도 (※ 선택 교과로 중학교 정보 교과 68시간 대체 불가 유의)</td>
                 </tr>
                 <tr>
                   <td><strong>학폭 예방 / 생명존중</strong> <span class="tag tag-req">필수</span></td>
                   <td>학폭 예방 <strong class="cloze">연 11차시+</strong>(사회정서교육 6차시 포함) / 생명존중 <strong class="cloze">연 6시간+</strong></td>
-                  <td>프로젝트 B30 연계 감정·공감 그림책 및 독서치유 북큐레이션·독후활동</td>
+                  <td><button type="button" class="kw-btn" data-kw="B30">프로젝트 B30</button> 연계 감정·공감 그림책 및 독서치유 북큐레이션·독후활동</td>
                 </tr>
                 <tr>
                   <td><strong>양성평등교육</strong> <span class="tag tag-req">필수</span></td>
@@ -1005,28 +1025,28 @@
                 </tr>
                 <tr>
                   <td><strong>AI·수업혁신</strong></td>
-                  <td>부산 미래형 학교, IB 탐구중심, 질문하는 수업, AI 튜터 BeAT, 서·논술형 AI 채점, 피지컬 AI('27), 교-수-평-기 일체화</td>
-                  <td>교과 연계 도서관 협력수업, <button type="button" class="kw-btn" data-kw="AI교육찬반">생성형 AI 교육 활용</button>·가이드라인(저작권·개인정보·윤리), IB 학문적 진실성</td>
+                  <td>부산 미래형 학교, <button type="button" class="kw-btn" data-kw="IB교육과정">IB 탐구중심</button>, 질문하는 수업, <button type="button" class="kw-btn" data-kw="BeAT">AI 튜터 BeAT</button>, 서·논술형 AI 채점, <button type="button" class="kw-btn" data-kw="피지컬AI">피지컬 AI('27)</button>, 교-수-평-기 일체화</td>
+                  <td>교과 연계 도서관 협력수업, <button type="button" class="kw-btn" data-kw="AI교육찬반">생성형 AI 교육 활용</button>·<button type="button" class="kw-btn" data-kw="AI가이드라인">가이드라인(저작권·개인정보·윤리)</button>, IB 학문적 진실성</td>
                 </tr>
                 <tr>
                   <td><strong>독서·문해력</strong></td>
-                  <td>문해력·수리력 CBT 진단, 「책 읽는 학교 문화」(53교), 책똑똑·책똑똑 문해력, 독서수업 연구교사(59명), 문해로 여는 미래</td>
-                  <td>책똑똑(두드리기-열기-나누기), AI 책열매, 독서로·독서 마라톤, 별빛도서관(초23교), 공간재구조화(독서환경개선·별별공간)</td>
+                  <td>문해력·수리력 CBT 진단, 「책 읽는 학교 문화」(53교), <button type="button" class="kw-btn" data-kw="책똑똑">책똑똑·책똑똑 문해력</button>, 독서수업 연구교사(59명), 문해로 여는 미래</td>
+                  <td>책똑똑(두드리기-열기-나누기), AI <button type="button" class="kw-btn" data-kw="책열매">책열매</button>, <button type="button" class="kw-btn" data-kw="독서로">독서로</button>·독서 마라톤, <button type="button" class="kw-btn" data-kw="별빛도서관">별빛도서관(초23교)</button>, 공간재구조화(독서환경개선·<button type="button" class="kw-btn" data-kw="별별공간">별별공간</button>)</td>
                 </tr>
                 <tr>
                   <td><strong>리터러시·학생생활</strong></td>
-                  <td>디지털 미디어 리터러시(150학급), 정보윤리(연 10차시), 팩트체크(140학급), 매거진 '딘', <button type="button" class="kw-btn" data-kw="스마트폰제한">스마트폰 사용 제한</button></td>
+                  <td>디지털 미디어 리터러시(150학급), <button type="button" class="kw-btn" data-kw="정보윤리10차시">정보윤리(연 10차시)</button>, <button type="button" class="kw-btn" data-kw="팩트체크">팩트체크(140학급)</button>, 매거진 '딘', <button type="button" class="kw-btn" data-kw="스마트폰제한">스마트폰 사용 제한</button></td>
                   <td>도서관 내 스마트기기·독서 균형, 팩트체크·정보탐색 지도, BE 프로젝트·펜터러시·영어도서관, 해양생태·다문화 큐레이션</td>
                 </tr>
                 <tr>
                   <td><strong>맞춤·돌봄·상담·학급</strong></td>
-                  <td>기초학력 3단계 안전망, 희망피움교사, 프로젝트 B30, 학생맞춤통합지원팀, <button type="button" class="kw-btn" data-kw="학생특성상담">학생특성 지도·상담 5단계</button></td>
+                  <td><button type="button" class="kw-btn" data-kw="기초학력3단계">기초학력 3단계 안전망</button>, <button type="button" class="kw-btn" data-kw="희망피움교사">희망피움교사</button>, <button type="button" class="kw-btn" data-kw="B30">프로젝트 B30</button>, <button type="button" class="kw-btn" data-kw="학생맞춤통합지원">학생맞춤통합지원팀</button>, <button type="button" class="kw-btn" data-kw="학생특성상담">학생특성 지도·상담 5단계</button></td>
                   <td>난독·느린학습자 맞춤 도서, 독서치유·B30 도서관 쉼 공간, 긴급돌봄센터(도서관 활용), 학급·동아리·진로 연계</td>
                 </tr>
                 <tr>
                   <td><strong>갈등·교권·안전·행정</strong></td>
-                  <td>교육활동보호센터, 교원보호공제·법률지원단(60명), 성고충심의위 이관, AI 비서 PenGPT, <button type="button" class="kw-btn" data-kw="공개SNS">교사 공개 SNS</button>, 관계회복숙려제</td>
-                  <td>학교도서관운영위원회(10명 이내) 투명 운영, PenGPT 행정 경감·보안 준수, 교육공동체 소통·공감·책무성</td>
+                  <td><button type="button" class="kw-btn" data-kw="교육활동보호센터">교육활동보호센터</button>, 교원보호공제·법률지원단(60명), <button type="button" class="kw-btn" data-kw="성고충심의위">성고충심의위 이관</button>, AI 비서 <button type="button" class="kw-btn" data-kw="PenGPT">PenGPT</button>, <button type="button" class="kw-btn" data-kw="공개SNS">교사 공개 SNS</button>, 관계회복숙려제</td>
+                  <td><button type="button" class="kw-btn" data-kw="도서관운영위">학교도서관운영위원회(10명 이내)</button> 투명 운영, PenGPT 행정 경감·보안 준수, 교육공동체 소통·공감·책무성</td>
                 </tr>
               </tbody>
             </table>
@@ -1066,16 +1086,16 @@
             <strong>① 부산교육 큰 틀 &amp; 2026~2027 맥락:</strong>
             비전 <strong class="cloze">'다함께 미래로, 앞서가는 부산교육'</strong> / 슬로건 <strong class="cloze">'같이 배우고, 함께 키우는 부산'</strong> /
             <strong>3대 추진방향</strong>(미래역량·믿음존중·함께성장, 9중과제) &amp; <strong>4대 역점과제</strong>(인간중심 미래·맞춤·안심·시민, 12세부영역).
-            2026.6 김석준 교육감 4선 연임 후 10월 공약(5대 영역 66공약: '27 피지컬 AI 5교, 사회정서 17차시 확대, 노벨문학상 특별전 등) + 2026.7 교육부 「학교 독서교육 활성화 방안」('주도적 독자', 집중학년 초3·4/중1/고1, 독서로-NEIS 연동, 사서교사 배치율 30%+ 목표)과 맥락 일치.
+            2026.6 김석준 교육감 4선 연임 후 10월 공약(5대 영역 66공약: '27 피지컬 AI 5교, 사회정서 17차시 확대, 노벨문학상 특별전 등) + 2026.7 교육부 「학교 독서교육 활성화 방안」(<button type="button" class="kw-btn" data-kw="주도적독자">'주도적 독자'</button>, 집중학년 초3·4/중1/고1, <button type="button" class="kw-btn" data-kw="독서로">독서로</button>-NEIS 연동, 사서교사 배치율 30%+ 목표)과 맥락 일치.
           </div>
 
           <div class="callout amber">
             <strong>② 2025 → 2026 명칭 변경 4대 포인트 &amp; 교직 공통 핵심:</strong>
-            <span class="cloze">책·몰·이 → 책똑똑</span> /
-            <span class="cloze">부산 늘봄학교 → 부산 방과후·돌봄</span> /
-            <span class="cloze">교원힐링센터 → 교육활동보호센터</span>('26.1.1.) /
+            <span class="cloze"><button type="button" class="kw-btn" data-kw="책똑똑">책·몰·이 → 책똑똑</button></span> /
+            <span class="cloze"><button type="button" class="kw-btn" data-kw="방과후돌봄">부산 늘봄학교 → 부산 방과후·돌봄</button></span> /
+            <span class="cloze"><button type="button" class="kw-btn" data-kw="교육활동보호센터">교원힐링센터 → 교육활동보호센터</button></span>('26.1.1.) /
             <span class="cloze">미래형 디지털교실 → 미래아이(AI)유치원</span>.
-            공통 핵심: <strong>BeAT·PenGPT</strong>, <strong>IB 탐구수업·서논술형 AI 채점</strong> [신규], <strong>프로젝트 B30</strong>(사회정서·생명존중 각 6차시, 매월 10일 마음지킴의 날), <strong>학생맞춤통합지원법</strong>(3월·전 학교 위원회) &amp; 학교 내 대안교실 [신규], <strong>성고충심의위 시교육청 전면 이관</strong> [신규], <strong>저학년 관계회복숙려제</strong> [신규]·전담조사관(125명)·관계회복지원단(70명), <strong>교원보호공제 확대</strong> &amp; (가칭)하늘이법 대비, 사립유치원 전면 무상·중학교 전체 체육복 지원.
+            공통 핵심: <strong class="cloze"><button type="button" class="kw-btn" data-kw="BeAT">BeAT</button></strong>·<strong class="cloze"><button type="button" class="kw-btn" data-kw="PenGPT">PenGPT</button></strong>, <strong><button type="button" class="kw-btn" data-kw="IB교육과정">IB 탐구수업</button>·서논술형 AI 채점</strong> [신규], <strong class="cloze"><button type="button" class="kw-btn" data-kw="B30">프로젝트 B30</button></strong>(사회정서·생명존중 각 6차시, 매월 10일 마음지킴의 날), <strong class="cloze"><button type="button" class="kw-btn" data-kw="학생맞춤통합지원">학생맞춤통합지원법</button></strong>(3월·전 학교 위원회) &amp; 학교 내 대안교실 [신규], <strong class="cloze"><button type="button" class="kw-btn" data-kw="성고충심의위">성고충심의위 시교육청 전면 이관</button></strong> [신규], <strong>저학년 관계회복숙려제</strong> [신규]·전담조사관(125명)·관계회복지원단(70명), <strong>교원보호공제 확대</strong> &amp; (가칭)하늘이법 대비, 사립유치원 전면 무상·중학교 전체 체육복 지원.
           </div>
 
           <h3 style="margin: 14px 0 8px; color: var(--text); font-size: 1rem;">③ 사서교사 직결 Top 10 핵심 시책 및 수치</h3>
@@ -1091,13 +1111,13 @@
               <tbody>
                 <tr>
                   <td>1</td>
-                  <td><strong>책똑똑 &amp; 책 읽는 학교 문화</strong></td>
+                  <td><strong><button type="button" class="kw-btn" data-kw="책똑똑">책똑똑</button> &amp; 책 읽는 학교 문화</strong></td>
                   <td>책똑똑(<span class="cloze">두드리기-열기-나누기</span>) 전 급 신설, 입학 책 선물(3월)·나만의 챌린지(7월), 「책 읽는 학교 문화」 <span class="cloze">53교</span> [신규], 책똑똑 문해력 월 1회 보급</td>
                 </tr>
                 <tr>
                   <td>2</td>
                   <td><strong>디지털 기반 독서 플랫폼</strong></td>
-                  <td>AI 기반 <strong class="cloze">'책열매'</strong>(성향·AI추천·어휘, 전체 초 한 학기 한 권 읽기), <strong class="cloze">'독서로'</strong>(DLS 통합, 독서 마라톤), 전자책 구입 지원</td>
+                  <td>AI 기반 <strong class="cloze"><button type="button" class="kw-btn" data-kw="책열매">'책열매'</button></strong>(성향·AI추천·어휘, 전체 초 한 학기 한 권 읽기), <strong class="cloze"><button type="button" class="kw-btn" data-kw="독서로">'독서로'</button></strong>(DLS 통합, 독서 마라톤), 전자책 구입 지원</td>
                 </tr>
                 <tr>
                   <td>3</td>
@@ -1107,22 +1127,22 @@
                 <tr>
                   <td>4</td>
                   <td><strong>도서관 인력·환경·공공연계</strong></td>
-                  <td>사서 인력(<span class="cloze">초79·중41=120교</span>), 자활 인력(<span class="cloze">230교</span>), 별빛도서관(<span class="cloze">초23교</span>), 미배치교 컨설팅 &amp; 공공도서관 권역별 지원(책 꾸러미·사람책), 공간재구조화 독서환경개선(「별별공간」), AI 키오스크·AR·XR·정보나루</td>
+                  <td>사서 인력(<span class="cloze">초79·중41=120교</span>), 자활 인력(<span class="cloze">230교</span>), <button type="button" class="kw-btn" data-kw="별빛도서관">별빛도서관</button>(<span class="cloze">초23교</span>), 미배치교 컨설팅 &amp; 공공도서관 권역별 지원(<button type="button" class="kw-btn" data-kw="책꾸러미">책 꾸러미·사람책</button>), 공간재구조화 독서환경개선(<button type="button" class="kw-btn" data-kw="별별공간">「별별공간」</button>), AI 키오스크·AR·XR·정보나루</td>
                 </tr>
                 <tr>
                   <td>5</td>
                   <td><strong>문해력·수리력 &amp; 기초학력</strong></td>
-                  <td>CBT 진단검사, 초3 문해력 교재(7월), 읽음채움 프로젝트, 기초학력 3단계(<span class="cloze">교실 안-학교 안-지역 연계</span>), 경계선지능·난독 <span class="cloze">희망피움교사</span> 1:1 지원</td>
+                  <td>CBT 진단검사, 초3 문해력 교재(7월), 읽음채움 프로젝트, <button type="button" class="kw-btn" data-kw="기초학력3단계">기초학력 3단계</button>(<span class="cloze">교실 안-학교 안-지역 연계</span>), 경계선지능·난독 <span class="cloze"><button type="button" class="kw-btn" data-kw="희망피움교사">희망피움교사</button></span> 1:1 지원</td>
                 </tr>
                 <tr>
                   <td>6</td>
                   <td><strong>저작권·AI·미디어 리터러시</strong></td>
-                  <td>생성형 AI 가이드라인(개인정보·<strong>저작권</strong>·윤리), 디지털 리터러시 연구학교(초2·중1 [신규]), 찾아가는 미디어 리터러시(150학급), 디지털 시민성·정보윤리(<span class="cloze">연 10차시</span> 필수, 가짜뉴스 팩트체크 <span class="cloze">140학급</span>, 매거진 <span class="cloze">'딘'</span>)</td>
+                  <td><button type="button" class="kw-btn" data-kw="AI가이드라인">생성형 AI 가이드라인</button>(개인정보·<strong>저작권</strong>·윤리), 디지털 리터러시 연구학교(초2·중1 [신규]), 찾아가는 미디어 리터러시(150학급), 디지털 시민성·정보윤리(<span class="cloze"><button type="button" class="kw-btn" data-kw="정보윤리10차시">연 10차시</button></span> 필수, 가짜뉴스 <button type="button" class="kw-btn" data-kw="팩트체크">팩트체크</button> <span class="cloze">140학급</span>, 매거진 <span class="cloze">'딘'</span>)</td>
                 </tr>
                 <tr>
                   <td>7</td>
                   <td><strong>미래형 수업 &amp; 공간 연계</strong></td>
-                  <td>부산 미래형 학교, IB 연구·인증(16교 코디 주7h), 질문하는 수업(5가지 질문·AI 개념-적용 모형), 고교 자기주도학습 공간 32실(오픈·몰입·스터디형)</td>
+                  <td>부산 미래형 학교, <button type="button" class="kw-btn" data-kw="IB교육과정">IB 연구·인증</button>(16교 코디 주7h), 질문하는 수업(5가지 질문·AI 개념-적용 모형), 고교 자기주도학습 공간 32실(오픈·몰입·스터디형)</td>
                 </tr>
                 <tr>
                   <td>8</td>
@@ -1132,7 +1152,7 @@
                 <tr>
                   <td>9</td>
                   <td><strong>필수 계획 &amp; 위원회</strong></td>
-                  <td><strong>독서교육 기본계획(학교도서관 운영 포함)</strong> 전 급 필수, <strong class="cloze">학교도서관운영위원회</strong>(법정·필수, <span class="cloze">10명 이내</span>, 학교도서관진흥법 §10: 계획·예산·폐기제적·행사), 학습지원협의회(학기초)·교육과정위 협업</td>
+                  <td><strong>독서교육 기본계획(학교도서관 운영 포함)</strong> 전 급 필수, <strong class="cloze"><button type="button" class="kw-btn" data-kw="도서관운영위">학교도서관운영위원회</button></strong>(법정·필수, <span class="cloze">10명 이내</span>, <button type="button" class="kw-btn" data-kw="학교도서관진흥법">학교도서관진흥법</button> §10: 계획·예산·폐기제적·행사), <button type="button" class="kw-btn" data-kw="학습지원협의회">학습지원협의회</button>(학기초)·교육과정위 협업</td>
                 </tr>
                 <tr>
                   <td>10</td>
