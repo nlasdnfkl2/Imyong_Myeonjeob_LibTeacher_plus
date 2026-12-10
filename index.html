@@ -9,17 +9,23 @@
 <body>
 
   <!-- Top Bar -->
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <button class="menu-btn" id="openDrawerBtn" aria-label="목차 열기">☰</button>
-        <div>
+        <div class="brand-text">
           <span class="brand-title">2027 부산 사서교사 2차 면접 시책 정리</span>
           <span class="brand-sub">부산교육청 「2026 주요업무계획」 + 2026_sichaek.pdf 원문 연계 + 면접 레시피 워크북 반영</span>
         </div>
       </div>
 
-      <div class="toolbar-controls">
+      <!-- 모바일/저해상도 전용 단축 버튼 -->
+      <div class="mobile-quick-actions">
+        <button type="button" class="btn icon-btn" id="mobileToolsToggleBtn" aria-expanded="false" aria-controls="toolbarControls" title="검색 및 학습 도구 열기">🔍·⚙️</button>
+        <button type="button" class="btn accent compact-btn" id="mobileFocusBtn" title="시험장 직전 1쪽 요약만 집중해서 봅니다">⚡ 요약</button>
+      </div>
+
+      <div class="toolbar-controls" id="toolbarControls">
         <div class="search-box">
           <input type="search" id="searchInput" placeholder="키워드 검색 (예: 책똑똑, SNS, 스마트폰, 상담)" aria-label="키워드 검색" />
           <button class="search-clear" id="searchClearBtn" aria-label="검색 초기화">✕</button>
