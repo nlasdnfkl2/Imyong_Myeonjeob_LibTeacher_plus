@@ -112,6 +112,10 @@ body {
   min-width: 0;
 }
 
+.brand-text {
+  min-width: 0;
+}
+
 .menu-btn {
   display: inline-flex;
   align-items: center;
@@ -141,6 +145,7 @@ body {
   padding: 2px 8px;
   border-radius: 6px;
   display: inline-block;
+  max-width: 100%;
 }
 
 .brand-sub {
@@ -149,6 +154,13 @@ body {
   color: var(--text-light);
   display: block;
   margin-top: 2px;
+}
+
+.mobile-quick-actions {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .toolbar-controls {
@@ -250,9 +262,11 @@ body {
 
 .mobile-pills {
   display: flex;
+  flex-wrap: nowrap;
   gap: 7px;
   overflow-x: auto;
-  padding: 8px 16px;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 12px;
   background: var(--surface-alt);
   border-top: 2px solid var(--ink);
   scrollbar-width: none;
@@ -264,15 +278,16 @@ body {
 
 .pill-link {
   flex: 0 0 auto;
-  padding: 5px 11px;
+  padding: 4px 10px;
   border-radius: 8px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   text-decoration: none;
   color: var(--text);
   background: var(--surface);
   border: 2px solid var(--ink);
   box-shadow: 2px 2px 0px var(--ink);
+  white-space: nowrap;
 }
 
 .pill-link.highlight {
@@ -283,6 +298,140 @@ body {
 .pill-link.sim {
   background: var(--coral);
   color: #111111;
+}
+
+/* 저해상도 / 태블릿 / 모바일 상단 바 컴팩트 최적화 */
+@media (max-width: 979px) {
+  .topbar-inner {
+    padding: 7px 12px;
+    gap: 8px;
+  }
+
+  .brand {
+    flex: 1;
+    gap: 8px;
+  }
+
+  .menu-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .brand-title {
+    font-size: 0.9rem;
+    padding: 2px 7px;
+  }
+
+  /* 모바일·저해상도에서 긴 부제목 숨김 */
+  .brand-sub {
+    display: none;
+  }
+
+  .mobile-quick-actions {
+    display: flex;
+  }
+
+  .mobile-quick-actions .btn {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+
+  /* 검색 및 보조 도구 모음은 기본 접힘, 토글 시 그리드로 펼쳐짐 */
+  .toolbar-controls {
+    display: none;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 2px dashed var(--ink);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    justify-content: stretch;
+  }
+
+  .toolbar-controls.is-open {
+    display: grid;
+  }
+
+  .toolbar-controls .search-box {
+    grid-column: 1 / -1;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .toolbar-controls .search-box input {
+    padding: 7px 32px 7px 10px;
+    font-size: 0.84rem;
+  }
+
+  .toolbar-controls .btn {
+    padding: 6px 8px;
+    font-size: 0.78rem;
+    justify-content: center;
+  }
+
+  .doc-section {
+    scroll-margin-top: 96px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .menu-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .brand-title {
+    font-size: 0.82rem;
+    padding: 2px 6px;
+  }
+
+  .mobile-quick-actions .btn {
+    padding: 4px 7px;
+    font-size: 0.74rem;
+  }
+
+  .toolbar-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-pills {
+    padding: 5px 10px;
+    gap: 5px;
+  }
+
+  .pill-link {
+    padding: 3px 8px;
+    font-size: 0.72rem;
+  }
+
+  .fab-bar {
+    right: 10px;
+    bottom: 10px;
+    gap: 5px;
+  }
+
+  .fab {
+    padding: 7px 9px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-title {
+    font-size: 0.76rem;
+    padding: 1px 5px;
+  }
+
+  .mobile-quick-actions .btn {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+  }
 }
 
 .layout {
@@ -1687,7 +1836,8 @@ body.focus-summary .doc-section:not(#sec-7) {
 
 @media (min-width: 980px) {
   .menu-btn,
-  .mobile-pills {
+  .mobile-pills,
+  .mobile-quick-actions {
     display: none;
   }
 
