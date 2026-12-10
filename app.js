@@ -48,6 +48,25 @@
     } catch (e) {}
   }
 
+  // 0. Mobile / Low-Res Topbar Tools Toggle
+  const mobileToolsToggleBtn = document.getElementById('mobileToolsToggleBtn');
+  const toolbarControls = document.getElementById('toolbarControls');
+  const mobileFocusBtn = document.getElementById('mobileFocusBtn');
+
+  function setMobileToolsOpen(open) {
+    if (!mobileToolsToggleBtn || !toolbarControls) return;
+    toolbarControls.classList.toggle('is-open', open);
+    mobileToolsToggleBtn.setAttribute('aria-expanded', String(open));
+    mobileToolsToggleBtn.classList.toggle('active', open);
+  }
+
+  if (mobileToolsToggleBtn && toolbarControls) {
+    mobileToolsToggleBtn.addEventListener('click', () => {
+      const nextState = !toolbarControls.classList.contains('is-open');
+      setMobileToolsOpen(nextState);
+    });
+  }
+
   // 1. Theme (Light / Dark)
   const themeBtn = document.getElementById('themeBtn');
   const savedTheme = getStore('theme', 'light');
@@ -843,6 +862,9 @@
   function setFocusMode(on) {
     document.body.classList.toggle('focus-summary', on);
     focusSummaryBtn.classList.toggle('active', on);
+    if (mobileFocusBtn) {
+      mobileFocusBtn.classList.toggle('active', on);
+    }
     focusBanner.classList.toggle('visible', on);
     if (on) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -852,6 +874,11 @@
   focusSummaryBtn.addEventListener('click', () => {
     setFocusMode(!document.body.classList.contains('focus-summary'));
   });
+  if (mobileFocusBtn) {
+    mobileFocusBtn.addEventListener('click', () => {
+      setFocusMode(!document.body.classList.contains('focus-summary'));
+    });
+  }
   exitFocusBtn.addEventListener('click', () => setFocusMode(false));
 
   const expandAllBtn = document.getElementById('expandAllBtn');
@@ -957,6 +984,10 @@
       if (hero) hero.classList.remove('is-hidden');
       searchBanner.classList.remove('visible');
       return;
+    }
+
+    if (window.innerWidth < 980) {
+      setMobileToolsOpen(true);
     }
 
     if (document.body.classList.contains('focus-summary')) {
