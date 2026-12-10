@@ -3,16 +3,16 @@
   const STORAGE_PREFIX = 'busan_lib_2026_recipe_v2_';
   const STEP_SECONDS = 600;
   const PDF_FILE_NAME = '2026_sichaek.pdf';
-  const PDF_TOTAL_PAGES = 128;
+  const PDF_TOTAL_PAGES = 128; // 2면 모아찍기 기준 실제 PDF 총 페이지 수
 
   const FALLBACK_DATA = {
     keywords: {
       책똑똑: {
         cat: '독서·문해력 핵심 사업',
         title: '일상 속 「책똑똑」 활동 & 책똑똑 문해력',
-        pdfPage: 15,
-        pdfContextPages: [14, 15, 16],
-        pdfNote: '2026 달라지는 부산교육(초등학생 수준별 책똑똑 문해력) 및 독서·인문교육 연계',
+        pdfPage: 16, // 책자 30쪽(용어 설명 및 학교도서관 운영) 기준 실제 PDF 페이지
+        pdfContextPages: [15, 16, 18], // 15p(책자 29쪽 독서·인문교육), 16p(책자 30쪽), 18p(책자 35쪽 책똑똑 문해력)
+        pdfNote: 'PDF 16쪽(책자 30쪽) 책똑똑 용어·학교도서관 운영 / PDF 15·18쪽(책자 29·35쪽) 연계',
         def: '(두드리기)-(열기)-(나누기) 기반의 자기주도적 독서 활동입니다.',
         role: '발문·토론형 도서관 프로그램 및 교과 연계 독서수업에 활용합니다.',
         tip: '“‘책똑똑’의 두드리기-열기-나누기 흐름을 도서관 큐레이션과 독서토론에 녹여내겠습니다.”'
